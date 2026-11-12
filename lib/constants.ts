@@ -31,11 +31,6 @@ export const FULL_DATE = '4-5 Nov';
 // La web principal anuncia ya la edición 2027; la de 2026 está archivada en /2026.
 export const NEXT_EDITION_DATE = 'Próximamente';
 
-// Charlas, ponentes y agenda salen del panel de gestión del equipo (devfest-gestion.vercel.app).
-// La clave es la publicable: solo da acceso a web_publica() y agenda_publica(); las tablas están cerradas.
-export const AGENDA_SUPABASE_URL = 'https://tzinuhrvdwovjvwztpla.supabase.co';
-export const AGENDA_SUPABASE_KEY = 'sb_publishable_gkHyCsYhIKtQ2eiTiKD6dg_NFqgwJWd';
-
 export const EVENT_DAYS = [
   { date: '2026-11-04', label: 'Miércoles 4 de noviembre', start: '16:00', end: '20:15' },
   { date: '2026-11-05', label: 'Jueves 5 de noviembre', start: '12:00', end: '20:15' }
