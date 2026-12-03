@@ -20,69 +20,160 @@ import cn from 'classnames';
 import { Sponsor } from '@lib/types';
 import styles from './sponsors-grid.module.css';
 
-function SponsorCard({ sponsor }: { sponsor: Sponsor }) {
-  return (
-    <Link legacyBehavior key={sponsor.name} href={`${sponsor.website}`}>
-      <a
-        role="button"
-        tabIndex={0}
-        className={cn(styles.card, {
-          [styles.diamond]: sponsor.tier === 'diamond',
-          [styles.gold]: sponsor.tier === 'gold'
-        })}
-      >
-        <div className={styles.imageWrapper + ' min-h-[20vh]'}>
-          <Image
-            alt={sponsor.name}
-            src={sponsor.cardImage.url}
-            className={cn(styles.image, {
-              [styles.silver]: sponsor.tier === 'silver'
-            }) + ' '}
-            loading="lazy"
-            title={sponsor.name}
-            width={900}
-            height={500}
-          />
-        </div>
-        {sponsor.tier === 'diamond' && (
-          <div className={styles.cardBody}>
-            <div>
-              <h2 className={styles.name}>{sponsor.name}</h2>
-              <p className={styles.description}>{sponsor.description}</p>
-            </div>
-          </div>
-        )}
-      </a>
-    </Link>
-  );
-}
-
 type Props = {
   sponsors: Sponsor[];
 };
 
-export default function SponsorsGrid({ sponsors }: Props) {
-  const silverSponsors = sponsors.filter(s => s.tier === 'silver');
-  const goldSponsors = sponsors.filter(s => s.tier === 'gold');
-  const bronzeSponsors = sponsors.filter(s => s.tier === 'bronze');
+function SponsorCard({ sponsor, tier }: { sponsor: Sponsor; tier: string }) {
+  const getTierColor = (tier: string) => {
+    switch (tier) {
+      case 'Platinum':
+        return '#fbbf24'; // Gold
+      case 'Gold':
+        return '#f59e0b'; // Orange-Gold
+      case 'Silver':
+        return '#94a3b8'; // Slate
+      case 'Bronze':
+        return '#fb923c'; // Orange
+      case 'Colaborador':
+        return '#10b981'; // Green
+      default:
+        return '#6b7280'; // Gray
+    }
+  };
+
+  const CardContent = (
+    <div className={styles.card}>
+      <div className={styles.logoSection}>
+        {sponsor.logo?.url ? (
+          <div className={styles.logoWrapper}>
+            <Image
+              alt={sponsor.name}
+              src={sponsor.logo.url}
+              className={cn(styles.logo, {
+                [styles.uscLogo]: sponsor.slug === 'usc' || sponsor.slug === 'etse',
+              })}
+              width={300}
+              height={120}
+              style={{
+                width: '100%',
+                height: 'auto',
+                maxHeight: '80px',
+                objectFit: 'contain'
+              }}
+            />
+          </div>
+        ) : (
+          <div
+            className={styles.placeholder}
+            style={{ backgroundColor: getTierColor(tier) }}
+          >
+            <span className={styles.placeholderText}>
+              {sponsor.name.split(' ').map(word => word[0]).join('').substring(0, 2)}
+            </span>
+          </div>
+        )}
+      </div>
+      <div className={styles.cardInfo}>
+        <div>
+          <h2 className={styles.name}>{sponsor.name}</h2>
+          <p className={styles.tier}>
+            {tier === 'Colaborador' ? 'Partner' : `${tier} Sponsor`}
+          </p>
+          {sponsor.description && (
+            <p className={styles.description}>
+              {sponsor.description}
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+
+  if (sponsor.website) {
+    return (
+      <a
+        href={sponsor.website}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{ textDecoration: 'none', color: 'inherit' }}
+      >
+        {CardContent}
+      </a>
+    );
+  }
+
+  return CardContent;
+}
+
+const TierSection = ({ 
+  tier, 
+  sponsors, 
+  title 
+}: { 
+  tier: string;
+  sponsors: Sponsor[];
+  title: string;
+}) => {
+  if (sponsors.length === 0) return null;
 
   return (
-    <>
-      <div className={styles.grid}>
-        {goldSponsors.map(sponsor => (
-          <SponsorCard key={sponsor.name} sponsor={sponsor} />
+    <div className={styles.tierSection}>
+      <div className={styles.tierHeader}>
+        <h2 className={styles.tierTitle}>{title}</h2>
+      </div>
+      
+      <div className={cn(styles.grid, styles[`${tier.toLowerCase()}Grid`], sponsors.length === 1 && styles.solo)}>
+        {sponsors.map(sponsor => (
+          <SponsorCard 
+            key={sponsor.slug || sponsor.name} 
+            sponsor={sponsor} 
+            tier={tier}
+          />
         ))}
       </div>
-      <div className={styles.grid_silver}>
-        {silverSponsors.map(sponsor => (
-          <SponsorCard key={sponsor.name} sponsor={sponsor} />
-        ))}
-      </div>
-      <div className={styles.grid_bronze}>
-        {bronzeSponsors.map(sponsor => (
-          <SponsorCard key={sponsor.name} sponsor={sponsor} />
-        ))}
-      </div>
-    </>
+    </div>
+  );
+};
+
+export default function SponsorsGrid({ sponsors }: Props) {
+  const platinumSponsors = sponsors.filter(s => s.tier === 'Platinum');
+  const goldSponsors = sponsors.filter(s => s.tier === 'Gold');
+  const silverSponsors = sponsors.filter(s => s.tier === 'Silver');
+  const bronzeSponsors = sponsors.filter(s => s.tier === 'Bronze');
+  const collaborators = sponsors.filter(s => s.tier === 'Colaborador');
+
+  return (
+    <div className={styles.container}>
+      <TierSection
+        tier="Platinum"
+        sponsors={platinumSponsors}
+        title="PLATINUM"
+      />
+
+      <TierSection
+        tier="Gold"
+        sponsors={goldSponsors}
+        title="GOLD"
+      />
+
+      <TierSection
+        tier="Silver"
+        sponsors={silverSponsors}
+        title="SILVER"
+      />
+
+      <TierSection
+        tier="Bronze"
+        sponsors={bronzeSponsors}
+        title="BRONZE"
+      />
+
+      <TierSection
+        tier="Colaborador"
+        sponsors={collaborators}
+        title="PARTNERS & COLLABORATORS"
+      />
+    </div>
   );
 }

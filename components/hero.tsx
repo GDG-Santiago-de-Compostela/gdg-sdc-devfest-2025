@@ -17,7 +17,7 @@
 import cn from 'classnames';
 import styleUtils from './utils.module.css';
 import styles from './hero.module.css';
-import { BRAND_NAME, DATE, SHORT_DATE, SITE_DESCRIPTION, SITE_NAME } from '@lib/constants';
+import { NEXT_EDITION_DATE, SITE_DESCRIPTION, SITE_NAME } from '@lib/constants';
 import Logo from './logo';
 import IconLogo from './icons/icon-logo';
 import { GradientBackground } from './GradientBackground';
@@ -26,15 +26,6 @@ export default function Hero() {
   return (
     <div>
       <div className={cn(styles.wrapper)}>
-        <h2
-          className={cn(
-            styleUtils.appear,
-            styleUtils['appear-second'],
-            styles.description
-          ) + ' block md:hidden'}
-        >
-          {SITE_DESCRIPTION}
-        </h2>
         <div className={cn(styleUtils.appear,
           styleUtils['appear-second'],
           styles.logo)}>
@@ -50,22 +41,17 @@ export default function Hero() {
             styleUtils.appear,
             styleUtils['appear-third'],
             styles.description
-          ) + ' hidden md:block'}
+          )}
         >
           {SITE_DESCRIPTION}
         </h2>
         <div className={cn(styleUtils.appear, styleUtils['appear-fourth'], styles.info)}>
-          <p className='block md:hidden text-right'>{SHORT_DATE}</p>
-          <p className='hidden md:block text-right'>{DATE}</p>
-          <div className={styles['description-separator']} />
-          <p>
-            <strong>16:30h</strong>
-          </p>
+          <p className='text-center'>{NEXT_EDITION_DATE}</p>
         </div>
-        <div className={cn(styleUtils.appear, styleUtils['appear-fourth'], styles.location)}>
-          <p className='text-center px-8 normal-case'>
-            <a className='block text-inherit' href='https://maps.app.goo.gl/GFdS8heX79PLecbj6'>Escuela Técnica Superior de Ingeniería, USC</a>
-          </p>
+        <div className={cn(styleUtils.appear, styleUtils['appear-fifth'], styles.button_container)}>
+          <a className={styles.button + " px-12"} href='/2026'>
+            Edición 2026
+          </a>
         </div>
       </div>
       <GradientBackground

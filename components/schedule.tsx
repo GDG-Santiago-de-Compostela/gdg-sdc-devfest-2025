@@ -81,6 +81,8 @@ type Props = {
 
 export default function Schedule({ allStages, serviceSessions }: Props) {
   const allDays = React.useMemo(() => {
+    if (!allStages || allStages.length === 0) return [];
+
     const days = allStages.reduce((prev: Date[], curr: any) => {
       const collectedDays = curr.schedule.reduce((prev2: Date[], talk: any) => {
         const time = new Date(talk.start);
@@ -88,25 +90,27 @@ export default function Schedule({ allStages, serviceSessions }: Props) {
         return [...prev2, date];
       }, []);
       return [...prev, ...collectedDays];
-    }
-      , []).reduce((prev: Date[], curr: Date) => {
-        const existingDay = prev.find((item: any) => item.toDateString() === curr.toDateString());
-        if (!existingDay) {
-          prev.push(curr);
-        }
-        return prev;
+    }, []).reduce((prev: Date[], curr: Date) => {
+      const existingDay = prev.find((item: any) => item.toDateString() === curr.toDateString());
+      if (!existingDay) {
+        prev.push(curr);
       }
-        , []).sort((a: Date, b: Date) => a.getTime() - b.getTime());
+      return prev;
+    }, []).sort((a: Date, b: Date) => a.getTime() - b.getTime());
     return days;
-  }
-    , [allStages]);
+  }, [allStages]);
 
-    console.log(allDays);
+  const [currentDay, setCurrentDay] = React.useState<Date | null>(null);
 
-  const [currentDay, setCurrentDay] = React.useState(allDays[0]);
+  React.useEffect(() => {
+    if (allDays.length > 0 && !currentDay) {
+      setCurrentDay(allDays[0]);
+    }
+  }, [allDays, currentDay]);
 
   const currentStages = React.useMemo(() => {
-    // Filter talks inside stages by day
+    if (!currentDay || !allStages) return [];
+
     const stages = allStages.map((stage: any) => ({
       ...stage,
       schedule: stage.schedule.filter((talk: any) => {
@@ -115,18 +119,21 @@ export default function Schedule({ allStages, serviceSessions }: Props) {
       })
     }));
     return stages;
-  }
-    , [allStages, currentDay]);
+  }, [allStages, currentDay]);
 
   const currentServiceSessions = React.useMemo(() => {
-    // Filter talks inside stages by day
+    if (!currentDay || !serviceSessions) return [];
+
     const sessions = serviceSessions.filter((talk: any) => {
       const talkDate = new Date(talk.start);
       return talkDate.toDateString() === currentDay.toDateString();
     });
     return sessions;
+  }, [serviceSessions, currentDay]);
+
+  if (!currentDay) {
+    return <div className={styles.container}>Loading...</div>;
   }
-    , [serviceSessions, currentDay]);
 
   return (
     <div className={styles.container}>

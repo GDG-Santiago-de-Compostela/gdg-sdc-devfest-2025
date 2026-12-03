@@ -32,8 +32,9 @@ type Props = {
 
 export default function TalkSection({ talk }: Props) {
   const dayFormatted = React.useMemo(() => {
+    if (!talk.start) return '';
     const time = new Date(talk.start);
-    const dateInLowercase =  time.toLocaleDateString(new Intl.Locale('es-ES'), {dateStyle: 'full'});
+    const dateInLowercase =  time.toLocaleDateString(new Intl.Locale('es-ES'), {dateStyle: 'full', timeZone: 'Europe/Madrid'});
     const dateInSentenceCase = dateInLowercase.charAt(0).toUpperCase() + dateInLowercase.slice(1);
     return dateInSentenceCase;
   }
@@ -74,18 +75,22 @@ export default function TalkSection({ talk }: Props) {
         <div className={styles['speaker-details']}>
           <div>
             <h1 className={styles.name}>{talk.title}</h1>
-            <p className={styles.date}>
-              <span className={styles.company}>{dayFormatted}</span>
-            </p>
-            <p className={styles.hours}>
-              <span className={styles.company}>{`${new Date(talk.start).toLocaleTimeString(new Intl.Locale('es-ES'), {timeStyle: 'short'})} - ${new Date(talk.end).toLocaleTimeString(new Intl.Locale('es-ES'), {timeStyle: 'short'})}`}</span>
-            </p>
+            {talk.start ? (
+              <>
+                <p className={styles.date}>
+                  <span className={styles.company}>{dayFormatted}</span>
+                </p>
+                <p className={styles.hours}>
+                  <span className={styles.company}>{`${new Date(talk.start).toLocaleTimeString(new Intl.Locale('es-ES'), {timeStyle: 'short', timeZone: 'Europe/Madrid'})} - ${new Date(talk.end).toLocaleTimeString(new Intl.Locale('es-ES'), {timeStyle: 'short', timeZone: 'Europe/Madrid'})}${talk.stage?.name ? ` · ${talk.stage.name}` : ''}`}</span>
+                </p>
+              </>
+            ) : null}
             <h2 className={styles['bio-header']}>Descripción</h2>
             <p className={styles.bio}>{talk.description}</p>
             <h2 className={styles['speakers-header']}>Speaker{talk.speaker?.length > 1 && 's'}</h2>
             {talk.speaker?.map(s => (
-              <a className={styles['avatar-group']} href={`/speakers/${s.slug}`}>
-                <div key={s.name} className={styles['avatar-wrapper']}>
+              <Link key={s.name} href={`/speakers/${s.slug}`} className={styles['avatar-group']}>
+                <div className={styles['avatar-wrapper']}>
                   <Image
                     loading="lazy"
                     alt={s.name}
@@ -99,7 +104,7 @@ export default function TalkSection({ talk }: Props) {
                 <p className={styles.speaker_name} >
                   {s.name}
                 </p>
-              </a>
+              </Link>
             ))}
           </div>
         </div>

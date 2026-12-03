@@ -31,6 +31,7 @@ export type Speaker = {
   image: Image;
   imageSquare: Image;
   isTopSpeaker?: boolean;
+  sessionizeUrl?: string;
 };
 
 export type TeamMember = {
@@ -66,6 +67,11 @@ export type Talk = {
   speaker: Speaker[];
   slug?: string;
   topic?: number;
+  isServiceSession?: boolean;
+  isPlenumSession?: boolean;
+  stage?: {
+    name: string;
+  };
 };
 
 export type Link = {

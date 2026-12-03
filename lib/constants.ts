@@ -19,15 +19,34 @@ export const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_ORIGIN || new URL(SITE_U
 export const TWITTER_USER_NAME = 'GDGSantiagoES';
 export const BRAND_NAME = 'GDG Santiago de Compostela';
 export const SITE_NAME_MULTILINE = ['DevFest', 'Santiago de Compostela'];
-export const SITE_NAME = 'DevFest Santiago de Compostela 2025';
+export const SITE_NAME = 'DevFest Santiago de Compostela 2027';
 export const META_DESCRIPTION =
   'DevFest Santiago de Compostela es una conferencia tecnológica organizada por Google Developers Group Santiago de Compostela. Los GDG son una red local de grupos sin ánimo de lucro ofrecen charlas, demostraciones prácticas, talleres y laboratorios de código sobre las últimas tecnologías de Google. En 2022, se celebraron más de 550 DevFests, que ayudaron a más de 320.000 desarrolladores. DevFest es el principal evento local para que los desarrolladores conozcan las últimas tecnologías de Google de la mano de Googlers, Google Developer Experts y ponentes del sector.';
-// Mini-broma despues de tener que posponer el evento por el huracán:
 export const SITE_DESCRIPTION =
   'Tecnología, innovación y networking. ¡No te lo pierdas!';
-export const DATE = 'Octubre 2025';
-export const SHORT_DATE = 'Oct';
-export const FULL_DATE = 'Oct';
+export const DATE = '4 y 5 de Noviembre 2026';
+export const SHORT_DATE = '4-5 Nov';
+export const FULL_DATE = '4-5 Nov';
+
+// La web principal anuncia ya la edición 2027; la de 2026 está archivada en /2026.
+export const NEXT_EDITION_DATE = 'Próximamente';
+
+export const EVENT_DAYS = [
+  { date: '2026-11-04', label: 'Miércoles 4 de noviembre', start: '16:00', end: '20:15' },
+  { date: '2026-11-05', label: 'Jueves 5 de noviembre', start: '12:00', end: '20:15' }
+];
+// Álbum compartido de Google Fotos del DevFest 2026. La corta es la que se enseña (QR y enlace);
+// la larga es la que lee /fotos, porque la corta pasa por una página intermedia si la pide un servidor.
+export const FOTOS_URL = 'https://photos.app.goo.gl/DT56SgxzYphGD16d8';
+export const FOTOS_ALBUM_URL =
+  process.env.FOTOS_ALBUM_URL ||
+  'https://photos.google.com/share/AF1QipO4m6lvThNsWfrV7rvwrl0j8X6Rgt9WIvtKyH-WuIafPxuMZRUcMUQGJKIKYmImug?key=NGl3VHBfcFZ5OHR0MU9UWVFodjc2TEEzUm93cGtB';
+
+// Entrada gratuita al DevFest Ourense para quien viene al de Santiago. El código va en el enlace.
+export const OURENSE_REGISTRO_URL =
+  'https://gdg.community.dev/events/details/google-gdg-ourense-presents-devfest-2026/?code=FREEGDGSCQ';
+export const OURENSE_WEB_URL = 'https://devfest.gdgourense.es';
+
 export const TWEET_TEXT = META_DESCRIPTION;
 export const COOKIE = 'user-id';
 
@@ -42,32 +61,16 @@ export const REPO = 'https://github.com/ACMCMC/gdg-sdc-devfest-2025';
 export const SAMPLE_TICKET_NUMBER = 1234;
 export const NAVIGATION = [
   {
-    name: 'Call for Speakers',
-    route: 'https://sessionize.com/devfest-2025/'
-  },
-  /*{
-    name: 'En directo',
-    route: 'https://gdg-devfest-2025.sessionize.com/'
-  },
-  {
-    name: 'Agenda',
-    route: '/agenda'
-  },
-  {
-    name: 'Sponsors',
-    route: '/partners'
-  },
-  {
-    name: 'Speakers',
-    route: '/speakers'
-  },*/
-  {
     name: 'Equipo',
     route: '/team'
   },
   {
-    name: 'Edición 2024',
-    route: 'https://devfest24.gdg-sdc.org'
+    name: 'Fotos 2026',
+    route: '/fotos'
+  },
+  {
+    name: 'DevFest Ourense',
+    route: '/ourense'
   },
   /*{
     name: 'Live Stage',

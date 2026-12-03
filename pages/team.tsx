@@ -21,6 +21,7 @@ import SpeakersGrid from '@components/speakers-grid';
 import Layout from '@components/layout';
 import Header from '@components/header';
 import LinkButton from '@components/hms/LinkButton';
+import PageHero from '@components/page-hero';
 import styles from '@components/contact.module.css';
 import cn from 'classnames';
 
@@ -42,16 +43,27 @@ export default function Team({ teamMembers }: Props) {
   return (
     <Page meta={meta}>
       <Layout>
-        <Header hero="Equipo" description="Estos somos nosotros, los que hacemos posible este evento 👋😉" />
-        <div className='flex justify-start mx-8 gap-4 flex-wrap mt-4'>
-          <LinkButton className={cn(styles.button_small, styles.register,) + " px-16"} href="mailto:devfest@gdg-sdc.org">
-            Escríbenos por email
+        <PageHero
+          title="Equipo"
+          description="Las personas de GDG Santiago de Compostela que organizan el DevFest."
+        >
+          <LinkButton href="mailto:devfest@gdg-sdc.org">
+            <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+            Escríbenos
           </LinkButton>
-          <LinkButton className={cn(styles.button_small, styles.register,) + " px-16"} href="https://calendar.app.google/6a9udHPABjrCgmQP9">
+          <LinkButton href="https://calendar.app.google/6a9udHPABjrCgmQP9" variant="secondary" target="_blank" rel="noopener noreferrer">
+            <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+            </svg>
             Agenda una reunión
           </LinkButton>
+        </PageHero>
+
+        <div className="rounded-t-[40px] bg-black/20 pt-4 pb-16 md:pb-24">
+          <TeamGrid teamMembers={teamMembers} />
         </div>
-        <TeamGrid teamMembers={teamMembers} />
       </Layout>
     </Page>
   );

@@ -241,6 +241,16 @@ export async function getAllTeamMembers(): Promise<TeamMember[]> {
     }
   `);
 
+  console.log('Storyblok API response for TeamItems:', JSON.stringify(data, null, 2));
+  
+  if (!data || !data.TeamItems) {
+    console.warn('TeamItems not found in Storyblok response. Available data:', Object.keys(data || {}));
+    return [];
+  }
+
+  // Quién sale en la web lo decidimos aquí: Storyblok aún guarda a gente que ya no está en el equipo.
   const transformedData = transformResponse(data.TeamItems.items);
-  return transformedData;
+  return transformedData.filter((m: TeamMember) => EQUIPO_ACTUAL.includes(m.slug));
 }
+
+const EQUIPO_ACTUAL = ['judit-gonzalez', 'mateo-bodenlle', 'diego-cristobal', 'sara-castro', 'iago-feijoo'];
